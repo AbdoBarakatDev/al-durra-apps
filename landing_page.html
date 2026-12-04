@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>AL-DURRA ELECTRONICS - Demo Apps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --accent: #a16207;
+      --accent-light: #d4a041;
+      --surface: #ffffff;
+      --card: #f5f5f5;
+      --muted: #6b6b6b;
+      --border: #e0e0e0;
+    }
+    [dir="rtl"] {
+      --bg: #2a2a2a;
+      --fg: #f0f0f0;
+      --accent: #ffd700;
+      --accent-light: #ffe066;
+      --surface: #3a3a3a;
+      --card: #2a2a2a;
+      --muted: #a0a0a0;
+      --border: #404040;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+    [dir="rtl"] body { font-family: "Arabic Typesetting", "Traditional Arabic", serif; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    header { text-align: center; padding: 3rem 1rem; }
+    h1 { font-size: 3rem; margin: 0.5rem 0; }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; }
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0; }
+    .app-card { background: var(--card); border-radius: 16px; padding: 2rem; text-align: center; border: 1px solid var(--border); transition: transform 0.2s; }
+    .app-card:hover { transform: translateY(-4px); }
+    .app-card h3 { margin: 1rem 0 0.5rem; }
+    .app-card p { color: var(--muted); font-size: 0.9rem; }
+    .btn { display: inline-block; padding: 1rem 2rem; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 0.5rem; transition: background 0.2s; }
+    .btn:hover { background: var(--accent-light); }
+    .features { background: var(--surface); padding: 3rem; border-radius: 16px; margin: 3rem 0; }
+    .features h3 { text-align: center; margin-bottom: 1.5rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 1rem; }
+    .feature-list li { display: flex; align-items: center; gap: 0.5rem; }
+    .lang-switch { position: fixed; top: 2rem; right: 2rem; z-index: 100; }
+    .lang-switch button { padding: 0.5rem 1rem; cursor: pointer; }
+    .download-badge { width: 200px; margin: 2rem auto; display: block; }
+    @media (max-width: 600px) { h1 { font-size: 2rem; } .lang-switch { display: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="lang-switch">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ar')" dir="rtl">AR</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>AL-<span>DURRA</span> ELECTRONICS</h1>
+      <p class="subtitle">Electronics Retail Demo Applications</p>
+    </header>
+
+    <section class="apps">
+      <div class="app-card">
+        <h3>Customer App</h3>
+        <p>Browse products, manage cart, checkout in Arabic or English. Light & dark mode. Hidden demo controls (tap version 5 times).</p>
+        <a href="https://al-durra-demo.glitch.me" class="btn">Open Web Demo</a>
+      </div>
+      <div class="app-card">
+        <h3>Driver Delivery App</h3>
+        <p>Mock delivery assignments, pickup & dropoff, earnings tracking, OTP verification. Arabic RTL support included.</p>
+        <a href="https://al-durra-delivery.glitch.me" class="btn">Open Web Demo</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <h3>Features</h3>
+      <ul class="feature-list">
+        <li><span>✓</span> Bilingual EN/AR with automatic RTL</li>
+        <li><span>✓</span> Light & dark theme support</li>
+        <li><span>✓</span> Hidden demo panel (5 taps on version)</li>
+        <li><span>✓</span> EGP currency formatting (EGP 89,999)</li>
+        <li><span>✓</span> 31 mock products across 6 categories</li>
+        <li><span>✓</span> 3 branches: Cairo, Giza, Alexandria</li>
+        <li><span>✓</span> Hotline: 19555</li>
+        <li><span>✓</span> Fully local — no backend required</li>
+      </ul>
+    </section>
+
+    <p style="text-align: center; color: var(--muted); margin-top: 3rem; font-size: 0.8rem;">
+      Demo apps for AL-DURRA ELECTRONICS — mock data only, no payments, no maps, no real backend
+    </p>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
+      localStorage.setItem('prefLang', lang);
+    }
+    // Load preferred language
+    const saved = localStorage.getItem('prefLang');
+    if (saved) setLang(saved);
+  </script>
+
+</body>
+</html>

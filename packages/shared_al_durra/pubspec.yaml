@@ -1,0 +1,15 @@
+name: shared_al_durra
+description: Shared design system for Al Durra apps
+publish_to: 'none'
+version: 1.0.0
+release: 1.0.0
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
